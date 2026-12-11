@@ -1,0 +1,7 @@
+__pycache__/
+*.tmp.mp4
+*.wav
+scene*.mp4
+a?.mp4
+*.onnx
+voices-*.bin

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does control sit? · The Integration Manager</title>
+<meta name="claude:search" content="A one-page concept site presenting a one-minute animated awareness film about where human control sits in AI-driven integration delivery. Visitors watch the film, jump to its six beats with buttons, and can open an earlier cut. Flat editorial look in warm off-white with red accents, like a short explainer landing page.">
+<meta name="description" content="A one-minute awareness film on where human control sits in agentic integration delivery.">
+<style>
+  :root { --bg:#F4EFE6; --ink:#1F2430; --muted:#73757F; --red:#E4572E; --teal:#2A9D8F; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.5; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 80px; }
+  .kicker { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height:1.1; margin:.3em 0 .3em; }
+  h1 em { font-style:normal; color:var(--red); }
+  .lead { font-size:19px; color:var(--muted); max-width: 680px; margin:0 0 32px; }
+  .player { background:var(--ink); border-radius:16px; overflow:hidden; box-shadow:0 12px 40px rgba(31,36,48,.18); }
+  video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:var(--ink); }
+  .meta { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin:14px 2px 0; }
+  .beats { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:40px 0 0; padding:0; list-style:none; }
+  .beats li { background:var(--card); border-radius:12px; padding:14px 16px; }
+  .beats button { all:unset; cursor:pointer; display:block; width:100%; }
+  .beats b { display:block; font-size:15px; }
+  .beats span { font-size:13px; color:var(--muted); }
+  .beats li:hover { outline:2px solid var(--red); }
+  blockquote { margin:48px 0 0; padding:0 0 0 20px; border-left:5px solid var(--red); font-size:24px; font-weight:700; }
+  details { margin-top:48px; background:var(--card); border-radius:12px; padding:16px 20px; }
+  summary { cursor:pointer; font-weight:700; }
+  footer { margin-top:56px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">The Integration Manager · concept draft</div>
+  <h1>Agents. Speed. Lower cost. <em>Who runs it?</em></h1>
+  <p class="lead">A one-minute film about where human control sits when integration delivery goes agentic. It doesn't give a solution, just a way to think about it.</p>
+
+  <div class="player">
+    <video id="film" controls playsinline preload="metadata" poster="media/awareness-poster.jpg">
+      <source src="media/awareness-film-v1.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="media/awareness-film-v1.mp4">Download it</a>.
+    </video>
+  </div>
+  <div class="meta"><span>65 seconds</span><span>Voice-over</span><span>v1 · December 2026</span></div>
+
+  <ul class="beats" aria-label="Jump to a moment">
+    <li><button data-t="0"><b>The dream</b><span>agents, speed, lower cost</span></button></li>
+    <li><button data-t="7.6"><b>The empty team</b><span>who is in the pit?</span></button></li>
+    <li><button data-t="16.3"><b>Buried judgement</b><span>routine hides decisions</span></button></li>
+    <li><button data-t="27.6"><b>The mirror</b><span>who runs it, who answers?</span></button></li>
+    <li><button data-t="42.3"><b>Nobody decided</b><span>a flow fails</span></button></li>
+    <li><button data-t="52.5"><b>The question</b><span>where control sits</span></button></li>
+  </ul>
+
+  <blockquote>Control is designed in from the start, not reviewed in at the end.</blockquote>
+
+  <details>
+    <summary>Earlier cut: Race Team Story (music only)</summary>
+    <p>The first version of the story: the Approver problem, then the race team.</p>
+    <video controls playsinline preload="none" poster="media/race-team-poster.jpg" style="border-radius:10px">
+      <source src="media/race-team-story-v1.1.mp4" type="video/mp4">
+    </video>
+  </details>
+
+  <footer>Concept draft for discussion. Status: concept.</footer>
+</main>
+<script>
+  const v = document.getElementById('film');
+  document.querySelectorAll('.beats button').forEach(b => b.addEventListener('click', () => {
+    v.currentTime = parseFloat(b.dataset.t); v.play();
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+</script>
+</body>
+</html>
